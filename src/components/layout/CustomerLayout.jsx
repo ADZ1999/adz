@@ -19,13 +19,9 @@ export default function CustomerLayout() {
   useEffect(() => {
     if (user?.role !== "Customer" || !user?.id) return undefined;
 
-    loginOneSignalCustomer(user.id)
-      .catch((error) => {
-        console.warn("Push notification initialization unavailable:", error?.message);
-      });
-
-    // Policy alerts are delivered to the DEVICE NOTIFICATION PANEL only.
-    // The in-app rich card was removed deliberately.
+    loginOneSignalCustomer(user.id).catch((error) => {
+      console.warn("Push notification initialization unavailable:", error?.message);
+    });
     startPolicyNotifications();
 
     return () => {
@@ -35,7 +31,7 @@ export default function CustomerLayout() {
   }, [user?.id, user?.role]);
 
   return (
-    <div>
+    <div className="customer-app-shell">
       <NotificationPermissionModal customerId={user?.id} />
       <Outlet />
       <CustomerBottomNav />

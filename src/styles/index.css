@@ -10,208 +10,153 @@
     --color-cuvva-green: #10b981;
     --color-cuvva-red: #ef4444;
     --color-cuvva-amber: #f59e0b;
-
-    --shadow-glow-purple:
-        0 0 15px rgba(255, 59, 87, 0.35);
+    --shadow-glow-purple: 0 0 15px rgba(255, 59, 87, 0.35);
 }
 
 @layer base {
-    html {
-        width: 100%;
-        min-height: 100%;
-
-        background-color: #000000;
-
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-    }
-
-    body {
-        width: 100%;
-        min-width: 0;
-        min-height: 100%;
-
-        margin: 0;
-        overflow-x: hidden;
-
-        overscroll-behavior-x: none;
-
-        background-color: #000000;
-        color: #ffffff;
-
-        font-family:
-            -apple-system,
-            BlinkMacSystemFont,
-            "SF Pro Display",
-            "SF Pro Text",
-            "Inter",
-            sans-serif;
-    }
-
-    #root {
-        width: 100%;
-        min-width: 0;
-
-        min-height: 100vh;
-        min-height: 100dvh;
-
-        overflow-x: clip;
-    }
-
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
-
-    img,
-    video,
-    canvas,
-    svg {
-        max-width: 100%;
-    }
-
-    button,
-    a,
-    input,
-    textarea,
-    select {
-        touch-action: manipulation;
-    }
-
-    /*
-     * Prevent automatic iPhone input zoom.
-     */
+    html { width: 100%; min-height: 100%; background: #000; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { width: 100%; min-width: 0; min-height: 100%; margin: 0; overflow-x: hidden; overscroll-behavior-x: none; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif; }
+    #root { width: 100%; min-width: 0; min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+    *, *::before, *::after { box-sizing: border-box; }
+    img, video, canvas, svg { max-width: 100%; }
+    button, a, input, textarea, select { touch-action: manipulation; }
     @media (max-width: 768px) {
-        input:not([type="checkbox"]):not([type="radio"]),
-        textarea,
-        select {
-            font-size: 16px !important;
-        }
+        input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
     }
 }
-
 @layer components {
-    /*
-     * Applied only to customer routes.
-     *
-     * The extra 1rem creates more space below the
-     * iPhone status bar and Dynamic Island.
-     */
     .customer-app-shell {
-        width: 100%;
-        min-width: 0;
-
-        min-height: 100vh;
-        min-height: 100dvh;
-
-        overflow-x: clip;
-
-        padding-top:
-            calc(
-                env(safe-area-inset-top, 0px) + 1rem
-            );
-
-        padding-left:
-            env(safe-area-inset-left, 0px);
-
-        padding-right:
-            env(safe-area-inset-right, 0px);
-
-        background-color: #000000;
-        color: #ffffff;
+        width: 100%; min-width: 0; min-height: 100vh; min-height: 100dvh; overflow-x: clip;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+        padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+        background: #000; color: #fff;
     }
+    .support-app-shell { padding-top: calc(env(safe-area-inset-top, 0px) + .75rem); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); background: #000; }
+    .support-app-content { min-height: calc(100dvh - env(safe-area-inset-top, 0px) - .75rem); overflow: hidden; border-radius: 1.75rem 1.75rem 0 0; background: #fff; }
+    .cuvva-card { background: var(--color-cuvva-card); border: 1px solid var(--color-cuvva-border); border-radius: 1rem; }
+    .cuvva-input { width: 100%; padding: .75rem 1rem; background: rgba(255,255,255,.02); border: 1px solid var(--color-cuvva-border); border-radius: .75rem; color: #fff; outline: none; transition: all .2s; }
+    .cuvva-input:focus { border-color: var(--color-cuvva-purple); box-shadow: 0 0 0 2px rgba(255,59,87,.2); }
+    .btn-primary { padding: .75rem 1.5rem; background: var(--color-cuvva-purple); border-radius: .75rem; }
+    .btn-secondary { padding: .75rem 1.5rem; background: transparent; border: 1px solid var(--color-cuvva-border); border-radius: .75rem; }
+}
 
-    /*
-     * Chat support is outside CustomerLayout,
-     * so it has separate safe-area handling.
-     */
-    .support-app-shell {
-        padding-top:
-            calc(
-                env(safe-area-inset-top, 0px) + 0.75rem
-            );
 
-        padding-left:
-            env(safe-area-inset-left, 0px);
-
-        padding-right:
-            env(safe-area-inset-right, 0px);
-
-        background-color: #000000;
-    }
-
-    .support-app-content {
-        min-height:
-            calc(
-                100dvh -
-                env(safe-area-inset-top, 0px) -
-                0.75rem
-            );
-
-        overflow: hidden;
-
-        border-radius:
-            1.75rem 1.75rem 0 0;
-
-        background-color: #ffffff;
-    }
-
-    .cuvva-card {
-        background-color:
-            var(--color-cuvva-card);
-
-        border:
-            1px solid var(--color-cuvva-border);
-
-        border-radius: 1rem;
-    }
-
-    .cuvva-input {
-        width: 100%;
-
-        padding: 0.75rem 1rem;
-
-        background-color:
-            rgba(255, 255, 255, 0.02);
-
-        border:
-            1px solid var(--color-cuvva-border);
-
-        border-radius: 0.75rem;
-
-        color: #ffffff;
-        outline: none;
-
-        transition: all 0.2s;
-    }
-
-    .cuvva-input:focus {
-        border-color:
-            var(--color-cuvva-purple);
-
-        box-shadow:
-            0 0 0 2px
-            rgba(255, 59, 87, 0.2);
-    }
-
-    .btn-primary {
-        padding: 0.75rem 1.5rem;
-
-        background-color:
-            var(--color-cuvva-purple);
-
-        border-radius: 0.75rem;
-    }
-
-    .btn-secondary {
-        padding: 0.75rem 1.5rem;
-
-        background-color: transparent;
-
-        border:
-            1px solid var(--color-cuvva-border);
-
-        border-radius: 0.75rem;
-    }
+/* Cuvva-inspired customer app refresh: light surfaces, bold violet and green. */
+.customer-app-shell {
+  --cuvva-violet: #6544e2;
+  --cuvva-violet-dark: #5133c7;
+  --cuvva-green: #28ae73;
+  --cuvva-ink: #17152b;
+  --cuvva-muted-ink: #777487;
+  background: #f7f6fb !important;
+  color: var(--cuvva-ink) !important;
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+.customer-app-shell [class~="bg-black"],
+.customer-app-shell [class*="bg-[#17181c]"],
+.customer-app-shell [class*="bg-[#1b1c21]"],
+.customer-app-shell [class*="bg-[#1c1d22]"],
+.customer-app-shell [class*="bg-[#191a1f]"],
+.customer-app-shell [class*="bg-[#1d1d23]"] {
+  background-color: #ffffff !important;
+}
+.customer-app-shell [class~="text-white"] {
+  color: var(--cuvva-ink) !important;
+}
+.customer-app-shell [class*="text-[#9497a1]"],
+.customer-app-shell [class*="text-[#8b8d98]"],
+.customer-app-shell [class*="text-[#9698a2]"],
+.customer-app-shell [class*="text-[#8a8b94]"],
+.customer-app-shell [class*="text-[#5c5e68]"] {
+  color: var(--cuvva-muted-ink) !important;
+}
+.customer-app-shell [class*="text-[#7c6bff]"],
+.customer-app-shell [class*="text-[#7961ff]"],
+.customer-app-shell [class*="text-[#7c6bff]/"] {
+  color: var(--cuvva-violet) !important;
+}
+.customer-app-shell [class*="bg-[#7c6bff]"],
+.customer-app-shell [class*="bg-[#7961ff]"] {
+  background-color: var(--cuvva-violet) !important;
+  color: #ffffff !important;
+}
+.customer-app-shell button[class*="bg-[#7c6bff]"],
+.customer-app-shell button[class*="bg-[#7961ff]"] {
+  color: #ffffff !important;
+}
+.customer-app-shell [class*="border-white/"],
+.customer-app-shell [class*="border-white["] {
+  border-color: #e8e6ef !important;
+}
+.customer-app-shell [class*="bg-white/5"],
+.customer-app-shell [class*="bg-white/[0.02]"],
+.customer-app-shell [class*="bg-white/[0.03]"] {
+  background-color: #f0eef7 !important;
+}
+.customer-app-shell input {
+  color: var(--cuvva-ink) !important;
+}
+.customer-app-shell input::placeholder {
+  color: #9995a8 !important;
+}
+.customer-app-shell button {
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.customer-app-shell button[class*="rounded-full"][class*="bg-[#7c6bff]"],
+.customer-app-shell button[class*="rounded-full"][class*="bg-[#7961ff]"] {
+  box-shadow: 0 5px 14px rgba(101, 68, 226, .18);
+}
+.customer-app-shell h1 {
+  letter-spacing: -.045em;
+}
+.customer-app-shell [class*="rounded-2xl"][class*="bg-[#17181c]"],
+.customer-app-shell [class*="rounded-2xl"][class*="bg-[#1c1d22]"] {
+  border: 1px solid #ebe9f1;
+  box-shadow: 0 5px 18px rgba(31, 24, 66, .045);
+}
+.customer-app-shell nav,
+.customer-app-shell [class*="fixed bottom-0"][class*="bg-black"],
+.customer-app-shell [class*="sticky bottom-0"][class*="bg-black"] {
+  background: rgba(255,255,255,.97) !important;
+  border-color: #e9e7ef !important;
+  color: var(--cuvva-ink) !important;
+  backdrop-filter: blur(18px);
+}
+.customer-app-shell [class*="bg-[#2a2270]"] {
+  background: #eee9ff !important;
+  color: var(--cuvva-ink) !important;
+}
+.customer-app-shell [class*="text-[#e6e2ff]"] {
+  color: var(--cuvva-ink) !important;
+}
+.customer-app-shell [class*="text-[#a99bff]"] {
+  color: var(--cuvva-violet) !important;
+}
+.customer-app-shell [class*="bg-green-500/10"] {
+  background: #e8f7ef !important;
+  color: #168451 !important;
+}
+.customer-app-shell [class*="bg-red-500/10"] {
+  background: #fff0ef !important;
+  color: #bd4540 !important;
+}
+.customer-app-shell [class*="bg-purple-500/10"] {
+  background: #f0ebff !important;
+  color: var(--cuvva-violet) !important;
+}
+.customer-app-shell [class*="bg-gray-500/10"] {
+  background: #f0eff4 !important;
+  color: #686577 !important;
+}
+.customer-app-shell .customer-bottom-nav {
+  background: rgba(255,255,255,.97) !important;
+}
+@media (min-width: 700px) {
+  .customer-app-shell > div {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
