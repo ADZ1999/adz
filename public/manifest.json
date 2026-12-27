@@ -1,0 +1,38 @@
+{
+  "short_name": "Cuvva",
+  "name": "Cuvva Insurance",
+  "id": "/",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-dark-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable",
+      "media": "(prefers-color-scheme: dark)"
+    },
+    {
+      "src": "/icons/icon-dark-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable",
+      "media": "(prefers-color-scheme: dark)"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#7B5CFA",
+  "background_color": "#7B5CFA"
+}
