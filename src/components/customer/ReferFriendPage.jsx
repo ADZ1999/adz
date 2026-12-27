@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, HelpCircle } from "lucide-react";
-import referIllustration from "/referillustration.png";
 
 export default function ReferFriendPage() {
   const navigate = useNavigate();
@@ -81,12 +80,9 @@ export default function ReferFriendPage() {
           </button>
         </p>
 
-        <img
-          src={referIllustration}
-          alt="Share your referral link with friends"
-          className="w-[220px] h-auto object-contain mx-auto mt-10 select-none pointer-events-none"
-          draggable={false}
-        />
+        <div className="mx-auto mt-10 flex h-36 w-36 items-center justify-center rounded-3xl bg-[#6544e2]/10">
+          <HelpCircle size={64} className="text-[#6544e2]" />
+        </div>
 
         <div className="mt-10 space-y-4 text-left max-w-[300px] mx-auto">
           <Step number="1" label="Invite your friends" />

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import carClubsData from "../../data/carClubsData.json";
 import { getJoinedCarClubIds } from "../../utils/profileLocalStorage";
-import shareCarIllustration from "/car-club-share-illustration.png";
 
 export default function CarClubsPage() {
   const navigate = useNavigate();
@@ -101,12 +100,9 @@ export default function CarClubsPage() {
         </>
       ) : (
         <div className="mx-4 mt-5 flex flex-col items-center rounded-3xl border border-white/5 bg-[#17181c] px-5 pb-6 pt-6 text-center">
-          <img
-            src={shareCarIllustration}
-            alt=""
-            className="h-auto w-[190px] select-none"
-            draggable={false}
-          />
+          <div className="flex h-24 w-24 items-center justify-center rounded-3xl bg-[#6544e2]/10">
+            <Camera size={42} className="text-[#6544e2]" />
+          </div>
 
           <h2 className="mt-2 text-[22px] font-extrabold text-white">
             Share your car

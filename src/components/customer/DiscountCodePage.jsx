@@ -5,7 +5,6 @@ import {
   getAppliedDiscounts,
   saveAppliedDiscounts,
 } from "../../utils/profileLocalStorage";
-import notFoundIcon from "/details-not-found-icon.png";
 
 export default function DiscountCodePage() {
   const navigate = useNavigate();
@@ -107,11 +106,9 @@ export default function DiscountCodePage() {
           <div className="absolute z-40 left-4 right-4" style={{ top: "34%" }}>
             <div className="bg-[#1b1c21] rounded-3xl px-6 pt-8 pb-8 text-center shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
               <div className="flex justify-center">
-                <img
-                  src={notFoundIcon}
-                  alt=""
-                  className="w-[92px] h-[92px] object-contain"
-                />
+                <div className="flex h-[92px] w-[92px] items-center justify-center rounded-full bg-[#6544e2]/10">
+                  <MessageCircleQuestion size={42} className="text-[#6544e2]" />
+                </div>
               </div>
               <h2 className="text-[19px] font-extrabold text-white mt-5">
                 Details not found

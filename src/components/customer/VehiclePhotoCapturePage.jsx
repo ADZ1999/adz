@@ -1,7 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { ChevronLeft, HelpCircle, X, Check } from "lucide-react";
 
-import exampleCarImage from "/car.jpeg";
 
 const STEP_CONFIG = {
   front: {
@@ -122,8 +121,8 @@ export default function VehiclePhotoCapturePage() {
             marginBottom: "40px",
           }}
         >
-          <ExampleCard variant="bad" imageSrc={exampleCarImage} />
-          <ExampleCard variant="good" imageSrc={exampleCarImage} />
+          <ExampleCard variant="bad" />
+          <ExampleCard variant="good" />
         </div>
 
         <h1
@@ -181,7 +180,7 @@ export default function VehiclePhotoCapturePage() {
   );
 }
 
-function ExampleCard({ variant, imageSrc }) {
+function ExampleCard({ variant }) {
   const isGood = variant === "good";
   const badgeColor = isGood ? "#2aa264" : "#e0304a";
   const borderColor = isGood ? "#34d399" : "#ff4d5e";
@@ -204,21 +203,7 @@ function ExampleCard({ variant, imageSrc }) {
           padding: 10, 
         }}
       >
-        <img
-          src={imageSrc}
-          alt={
-            isGood
-              ? "Correctly framed vehicle example"
-              : "Incorrectly framed vehicle example"
-          }
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            borderRadius: 10,
-            display: "block",
-          }}
-        />
+        <span style={{ fontSize: 48, lineHeight: 1 }} aria-hidden="true">🚗</span>
       </div>
 
       {isGood && <CornerBrackets color={borderColor} />}

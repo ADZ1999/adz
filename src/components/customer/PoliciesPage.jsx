@@ -3,7 +3,6 @@ import { MoreHorizontal, ChevronRight, Timer } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { getMyPolicies } from "../../app/api/policyApi";
-import policyImg from "/policyimg.png";
 import { computePolicyStatus } from "../../utils/policyStatus";
 
 const combineDateAndTime = (dateValue, timeValue) => {
@@ -193,14 +192,8 @@ export default function PoliciesPage() {
             </button>
           </div>
 
-          {/* Car illustration, absolutely positioned to the right */}
-          <div className="absolute right-[-10px] top-1/2 -translate-y-1/2 w-[46%]">
-            <img
-              src={policyImg}
-              alt="Speeding car"
-              className="object-contain w-full h-auto pointer-events-none select-none"
-              draggable={false}
-            />
+          <div className="absolute right-5 top-1/2 -translate-y-1/2 text-[#6544e2]/25" aria-hidden="true">
+            <Timer size={64} strokeWidth={1.5} />
           </div>
         </div>
       </div>
