@@ -1,0 +1,109 @@
+import { useNavigate } from "react-router-dom";
+import { ChevronLeft, HelpCircle } from "lucide-react";
+import { useDeleteMyAccountMutation } from "../../app/api/profileApi";
+import deleteAccountIllustration from "/deleteaccountillustration.png";
+
+export default function DeleteAccountInfoPage() {
+  const navigate = useNavigate();
+  const [deleteAccount, { isLoading: isDeleting, error: deleteError }] =
+    useDeleteMyAccountMutation();
+
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate("/customer/profile/account", { replace: true });
+  };
+
+  const handlePrivacyNotice = () => {
+    console.log("Privacy notice tapped — not wired up yet.");
+  };
+
+  const handleDeleteAccount = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete your account? This cannot be undone.",
+    );
+    if (!confirmed) return;
+
+    try {
+
+      await deleteAccount().unwrap();
+      navigate("/login", { replace: true });
+    } catch (err) {
+      console.log("Delete account request failed:", err);
+    }
+  };
+
+  return (
+    <div className="flex flex-col text-white">
+      <div className="flex items-center justify-between px-4 pt-4">
+        <button
+          type="button"
+          onClick={handleBack}
+          aria-label="Back"
+          className="flex items-center justify-center w-10 h-10 border rounded-full bg-white/5 border-white/10"
+        >
+          <ChevronLeft size={20} className="text-white" />
+        </button>
+        <button
+          type="button"
+          onClick={() => navigate("/customer/support")}
+          aria-label="Help"
+          className="flex items-center justify-center w-10 h-10 border rounded-full bg-white/5 border-white/10"
+        >
+          <HelpCircle size={18} className="text-white" />
+        </button>
+      </div>
+
+      <div className="flex flex-col items-center flex-1 px-8 pt-16 pb-32 text-center">
+        <img
+          src={deleteAccountIllustration}
+          alt=""
+          className="w-[210px] h-auto object-contain select-none pointer-events-none"
+          draggable={false}
+        />
+
+        <h1 className="text-[24px] font-extrabold text-white mt-8">
+          Delete your account
+        </h1>
+
+        <p className="text-[15px] text-[#9497a1] leading-relaxed mt-4 max-w-[340px]">
+          In some cases, we need to keep a record of your information in case
+          of any future claims. So if you've ever bought insurance from
+          Cuvva, we may not be able to delete your account just yet.
+        </p>
+
+        <p className="text-[15px] text-[#9497a1] leading-relaxed mt-4">
+          For more information, read our{" "}
+          <button
+            type="button"
+            onClick={handlePrivacyNotice}
+            className="underline text-[#9497a1]"
+          >
+            privacy notice
+          </button>
+          .
+        </p>
+
+        {deleteError && (
+          <p className="text-[13px] text-[#e05a5a] mt-6">
+            Couldn't delete your account — the delete endpoint isn't set up
+            on the backend yet.
+          </p>
+        )}
+      </div>
+
+      {/* Sticky footer — offset above CustomerBottomNav (bottom-24)
+          rather than bottom-0, since this page now renders inside
+          CustomerLayout (bottom nav visible) instead of full-screen. */}
+      <div className="fixed z-40 bottom-24 left-4 right-4">
+        <button
+          type="button"
+          onClick={handleDeleteAccount}
+          disabled={isDeleting}
+          className="w-full py-4 bg-[#7c6bff] hover:bg-[#6c5ae8] active:scale-[0.98] transition-all rounded-full text-[16px] font-bold text-white disabled:opacity-60 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+        >
+          {isDeleting ? "Deleting..." : "Delete account"}
+        </button>
+      </div>
+    </div>
+  );
+}
