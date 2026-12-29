@@ -11,9 +11,11 @@ permissions:
   pages: write
   id-token: write
 
+# Do not cancel an in-flight build when another commit is pushed.
+# GitHub queues the newest deployment instead of leaving the site on an older build.
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
