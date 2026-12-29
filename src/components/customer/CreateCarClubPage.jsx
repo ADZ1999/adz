@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, MessageCircleQuestion, ChevronRight, X, Construction } from "lucide-react";
-import publicIcon from "/car-club-public-icon.png";
-import privateIcon from "/car-club-private-icon.png";
 
 export default function CreateCarClubPage() {
   const navigate = useNavigate();
@@ -56,12 +54,7 @@ export default function CreateCarClubPage() {
           onClick={handleOptionTap}
           className="w-full flex items-center gap-3 p-4 rounded-2xl bg-[#17181c] border border-white/5 text-left"
         >
-          <img
-            src={publicIcon}
-            alt=""
-            className="w-14 h-14 object-contain shrink-0"
-            draggable={false}
-          />
+          <span className="w-14 h-14 rounded-2xl bg-[#7c6bff]/15 flex items-center justify-center shrink-0"><Construction size={27} className="text-[#a897ff]" /></span>
           <span className="flex-1 min-w-0">
             <span className="inline-block px-3 py-1 rounded-full bg-[#7c6bff]/20 text-[12px] font-semibold text-[#a897ff] mb-1.5">
               Great for making money
@@ -79,12 +72,7 @@ export default function CreateCarClubPage() {
           onClick={handleOptionTap}
           className="w-full flex items-center gap-3 p-4 rounded-2xl bg-[#17181c] border border-white/5 text-left"
         >
-          <img
-            src={privateIcon}
-            alt=""
-            className="w-14 h-14 object-contain shrink-0"
-            draggable={false}
-          />
+          <span className="w-14 h-14 rounded-2xl bg-[#7c6bff]/15 flex items-center justify-center shrink-0"><MessageCircleQuestion size={27} className="text-[#a897ff]" /></span>
           <span className="flex-1 min-w-0">
             <span className="block text-[16px] font-bold text-white">Private</span>
             <span className="block text-[13px] text-[#9497a1] leading-relaxed mt-0.5">

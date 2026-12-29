@@ -15,7 +15,6 @@ import {
   ArrowUp,
   Info,
 } from "lucide-react";
-import chatBotAvatar from "/chat-bot-avatar.png";
 import cuvvaLogo from "/cuvva-logo-white.png"; 
 import chatBotRepliesData from "../../data/chatBotRepliesData.json";
 import chatHelpArticlesData from "../../data/chatHelpArticlesData.json";
@@ -114,7 +113,7 @@ function HubScreen({ customerFirstName, onClose, onOpenMessages, onOpenConversat
           <img src={cuvvaLogo} alt="Cuvva" className="w-auto h-9" draggable={false} />
           <div className="flex items-center">
             <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#d946ef] border-2 border-[#1c0839] flex items-center justify-center overflow-hidden -mr-2 z-30">
-              <img src={chatBotAvatar} alt="" className="object-cover w-full h-full" draggable={false} />
+              <span className="w-full h-full flex items-center justify-center text-white text-lg font-bold">C</span>
             </span>
             <span className="w-9 h-9 rounded-full bg-[#f4c9c9] border-2 border-[#1c0839] overflow-hidden -mr-2 z-20" />
             <span className="w-9 h-9 rounded-full bg-[#3a2e2e] border-2 border-[#1c0839] overflow-hidden z-10" />
@@ -278,7 +277,7 @@ function MessagesListScreen({ onBack, onClose, onOpenConversation }) {
           className="w-full flex items-center gap-3 px-4 py-4 border-b border-[#f0f0f0]"
         >
           <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#d946ef] shrink-0 overflow-hidden">
-            <img src={chatBotAvatar} alt="" className="object-cover w-full h-full" draggable={false} />
+            <span className="w-full h-full flex items-center justify-center text-white text-lg font-bold">C</span>
           </span>
           <span className="flex-1 min-w-0 text-left">
             <span className="flex items-center gap-2">
@@ -350,7 +349,7 @@ function ConversationScreen({ onClose }) {
       <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[#f0f0f0]">
         <div className="flex items-center gap-3">
           <span className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#d946ef] overflow-hidden shrink-0">
-            <img src={chatBotAvatar} alt="" className="object-cover w-full h-full" draggable={false} />
+            <span className="w-full h-full flex items-center justify-center text-white text-lg font-bold">C</span>
           </span>
           <span>
             <span className="block text-[17px] font-bold text-[#151517]">Cuvva Support Bot</span>
@@ -450,7 +449,7 @@ function BotBubble({ avatarLabel, text }) {
       {avatarLabel && (
         <div className="flex items-center gap-2 mb-1.5">
           <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#8b5cf6] to-[#d946ef] overflow-hidden shrink-0">
-            <img src={chatBotAvatar} alt="" className="object-cover w-full h-full" draggable={false} />
+            <span className="w-full h-full flex items-center justify-center text-white text-lg font-bold">C</span>
           </span>
           <span className="text-[13px] font-semibold text-[#151517]">{avatarLabel}</span>
         </div>

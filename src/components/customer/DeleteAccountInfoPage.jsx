@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, HelpCircle } from "lucide-react";
 import { useDeleteMyAccountMutation } from "../../app/api/profileApi";
-import deleteAccountIllustration from "/deleteaccountillustration.png";
 
 export default function DeleteAccountInfoPage() {
   const navigate = useNavigate();
@@ -54,12 +53,7 @@ export default function DeleteAccountInfoPage() {
       </div>
 
       <div className="flex flex-col items-center flex-1 px-8 pt-16 pb-32 text-center">
-        <img
-          src={deleteAccountIllustration}
-          alt=""
-          className="w-[210px] h-auto object-contain select-none pointer-events-none"
-          draggable={false}
-        />
+        <div className="w-[120px] h-[120px] rounded-3xl bg-[#7c6bff]/15 flex items-center justify-center"><HelpCircle size={64} className="text-[#7c6bff]" /></div>
 
         <h1 className="text-[24px] font-extrabold text-white mt-8">
           Delete your account

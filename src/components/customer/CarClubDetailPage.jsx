@@ -15,7 +15,6 @@ import {
 } from "../../utils/profileLocalStorage";
 import { useGetMyProfileQuery } from "../../app/api/profileApi";
 import { generateClubMembers } from "../../utils/generateClubMembers";
-import joinedIcon from "/car-club-joined-icon.png";
 
 export default function CarClubDetailPage() {
   const navigate = useNavigate();
@@ -286,12 +285,7 @@ export default function CarClubDetailPage() {
             </div>
 
             <div className="flex flex-col items-center text-center">
-              <img
-                src={joinedIcon}
-                alt=""
-                className="w-20 h-20 mb-4"
-                draggable={false}
-              />
+              <div className="w-20 h-20 mb-4 rounded-full bg-[#7c6bff]/15 flex items-center justify-center"><User size={42} className="text-[#a897ff]" /></div>
 
               <h2 className="text-[22px] font-extrabold text-white">
                 You&rsquo;re in the club
