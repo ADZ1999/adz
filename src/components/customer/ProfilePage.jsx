@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import {
   MessageCircleQuestion,
   Camera,
+  Gift,
   ChevronRight,
   Loader2,
 } from "lucide-react";
@@ -13,7 +14,6 @@ import { useLogoutUserMutation } from "../../app/api/authApi";
 import { useDispatch } from "react-redux";
 import { logOut } from "../../features/authSlice";
 import { useNavigate } from "react-router-dom";
-import referFriendImg from "/referfriendillustration.png";
 import PaymentMethodsSheet from "./PaymentMethodsSheet";
 import RateAppModal from "./RateAppModal";
 import {
@@ -225,12 +225,9 @@ export default function ProfilePage() {
             Invite friends
           </button>
         </div>
-        <img
-          src={referFriendImg}
-          alt=""
-          className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-[46%] object-contain select-none pointer-events-none"
-          draggable={false}
-        />
+        <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7c6bff]/80">
+          <Gift size={76} strokeWidth={1.3} aria-hidden="true" />
+        </div>
       </div>
 
       {/* Car sharing */}

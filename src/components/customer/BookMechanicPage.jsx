@@ -1,7 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, Check, ExternalLink } from "lucide-react";
-import mechanic from "/mechanic.png";
-import mechanicicon from "/mechanicicon.png";
+import { ChevronLeft, Check, ExternalLink, Wrench } from "lucide-react";
 
 export default function BookMechanicPage() {
   const navigate = useNavigate();
@@ -21,12 +19,9 @@ export default function BookMechanicPage() {
         className="relative overflow-hidden"
         style={{ borderRadius: "0 0 50% 50% / 0 0 12% 12%" }}
       >
-        <img
-          src={mechanic}
-          alt="Mechanic offering MOT, repairs and servicing"
-          className="object-cover w-full h-auto pointer-events-none select-none block"
-          draggable={false}
-        />
+        <div className="flex items-center justify-center w-full h-52 bg-gradient-to-br from-[#29233f] to-[#111116]">
+          <Wrench size={92} strokeWidth={1.2} className="text-[#7c6bff]" aria-label="Mechanic offering MOT, repairs and servicing" />
+        </div>
         <button
           type="button"
           onClick={handleBack}
@@ -65,12 +60,7 @@ export default function BookMechanicPage() {
         <div className="flex flex-col items-center mt-10">
           <p className="text-[13px] text-[#6f7178]">Provided by</p>
           <div className="flex items-center gap-2 mt-1.5">
-            <img
-              src={mechanicicon}
-              alt=""
-              className="w-6 h-6 object-contain select-none pointer-events-none"
-              draggable={false}
-            />
+            <Wrench size={22} className="text-[#7c6bff]" aria-hidden="true" />
             <p className="text-[18px] font-extrabold text-white">
               ClickMechanic
             </p>

@@ -1,6 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { ChevronLeft, HelpCircle } from "lucide-react";
-import claimcar from "/claimcar.png";
+import { ChevronLeft, HelpCircle, CarFront } from "lucide-react";
 
 export default function MakeAClaimPage() {
   const navigate = useNavigate();
@@ -62,11 +61,9 @@ export default function MakeAClaimPage() {
       </div>
 
       <div className="flex flex-col items-center justify-center flex-1 px-8 mt-4 text-center">
-        <img
-          src={claimcar}
-          alt="Damaged car"
-          className="w-[220px] h-auto object-contain"
-        />
+        <div className="flex items-center justify-center w-[220px] h-[150px] rounded-3xl bg-white/5 border border-white/10">
+          <CarFront size={88} strokeWidth={1.4} className="text-[#7c6bff]" aria-label="Damaged car" />
+        </div>
 
         <h1 className="text-[24px] font-extrabold text-white mt-6">
           Make a claim

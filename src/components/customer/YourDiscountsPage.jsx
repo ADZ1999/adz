@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, HelpCircle } from "lucide-react";
+import { ChevronLeft, HelpCircle, Gift } from "lucide-react";
 import { getAppliedDiscounts } from "../../utils/profileLocalStorage";
-import referFriendImg from "/referillustration.png";
 
 export default function YourDiscountsPage() {
   const navigate = useNavigate();
@@ -86,12 +85,9 @@ onClick={() => navigate("/customer/support")}
               Invite friends
             </button>
           </div>
-          <img
-            src={referFriendImg}
-            alt=""
-            className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-[46%] object-contain select-none pointer-events-none"
-            draggable={false}
-          />
+          <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7c6bff]/80">
+            <Gift size={76} strokeWidth={1.3} aria-hidden="true" />
+          </div>
         </div>
       </div>
     </div>
