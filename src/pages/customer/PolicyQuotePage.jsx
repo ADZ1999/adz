@@ -83,7 +83,7 @@ export default function PolicyQuotePage() {
           <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e8e6ef] bg-white text-[#17152b]">
             <ArrowLeft size={19} />
           </button>
-          <img src="/cuvva-logo-grey.png" alt="Cuvva" className="h-6 w-auto object-contain" />
+          <img src={`${import.meta.env.BASE_URL}cuvva-logo-grey.png`} alt="Cuvva" className="h-6 w-auto object-contain" />
           <span className="w-10" aria-hidden="true" />
         </div>
       </header>
